@@ -146,7 +146,6 @@ export const PROJECTS: ProjectItem[] = [
       "Applying software development concepts to a real-world business requirement.",
     ],
     tech: ["Java", "Spring Boot", "JPA", "H2 Database"],
-    githubUrl: "https://github.com/JanupaG/Lochana_Photography",
     status: "In Progress",
     role: "Backend Developer",
     featured: true,
