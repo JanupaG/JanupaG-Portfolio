@@ -55,7 +55,7 @@ export const PROFILE = {
   phone: "+94 71 952 2212",
   github: "https://github.com/JanupaG",
   githubUsername: "JanupaG",
-  linkedin: "https://linkedin.com/in/janupa-gunarathna-8a04b62b2",
+  linkedin: "https://www.linkedin.com/in/janupa-gunarathna",
   cvPath: "/Janupa-Gunarathna-CV.pdf",
   photoPath: "/profile.jpg",
   internshipStatus: "Open to AI / ML & Software Internships",
