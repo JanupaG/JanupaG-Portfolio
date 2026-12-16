@@ -111,6 +111,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+// Projects marked status: "In Progress" appear on the Hero portrait card (auto-sliding horizontally if 2+).
 export const PROJECTS: ProjectItem[] = [
   {
     id: "imdb-sentiment-knn",
