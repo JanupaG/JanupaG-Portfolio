@@ -1,0 +1,264 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import { Menu, X, Download } from "lucide-react";
+import { NAV_LINKS, PROFILE } from "@/data/portfolioData";
+
+export default function Navbar() {
+  const [surface, setSurface] = useState<"light" | "dark">("light");
+  const [activeId, setActiveId] = useState<string>("hero");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateNavState = () => {
+      const probeY = 44;
+      const themedBands = document.querySelectorAll<HTMLElement>("[data-theme]");
+      for (const band of themedBands) {
+        const rect = band.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          const nextTheme = band.dataset.theme === "dark" ? "dark" : "light";
+          setSurface(nextTheme);
+          break;
+        }
+      }
+
+      const sectionProbeY = window.innerHeight * 0.34;
+      for (const link of NAV_LINKS) {
+        const id = link.href.replace("#", "");
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= sectionProbeY && rect.bottom > sectionProbeY) {
+          setActiveId(id);
+          break;
+        }
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateNavState);
+    };
+
+    updateNavState();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const isDark = surface === "dark";
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-40 pointer-events-none">
+      {/* Crisp neutral reading progress bar */}
+      <motion.div
+        style={{ scaleX }}
+        className={`h-[2px] w-full origin-left transition-colors duration-300 ${
+          isDark ? "bg-[#FAFAFA]" : "bg-[#111113]"
+        }`}
+      />
+
+      {/* MOBILE: Unified Surface-Adaptive Frosted Glass Pill Bar */}
+      <div className="md:hidden px-4 pt-3">
+        <div
+          className={`pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 backdrop-blur-xl transition-all duration-300 ${
+            isDark
+              ? "border-white/15 bg-[#111113]/85 text-[#FAFAFA] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.85)]"
+              : "border-[#111113]/10 bg-white/90 text-[#111113] shadow-[0_12px_30px_-18px_rgba(17,17,19,0.18)]"
+          }`}
+        >
+          <a href="#hero" className="flex items-center gap-2.5 min-w-0">
+            <span
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-display text-xs font-bold tracking-wider ${
+                isDark
+                  ? "border-white/20 bg-[#1B1B1E] text-[#FAFAFA]"
+                  : "border-[#111113]/15 bg-[#F8F8F7] text-[#111113]"
+              }`}
+            >
+              {PROFILE.monogram}
+            </span>
+            <div className="leading-none truncate">
+              <span className="block font-display text-sm font-bold uppercase tracking-[0.05em] truncate">
+                {PROFILE.brand}
+              </span>
+              <span
+                className={`mt-0.5 block font-mono text-[8.5px] uppercase tracking-[0.14em] ${
+                  isDark ? "text-[#A1A1AA]" : "text-[#71717A]"
+                }`}
+              >
+                {PROFILE.subtitle}
+              </span>
+            </div>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            className={`shrink-0 rounded-lg border p-2 transition-colors ${
+              isDark
+                ? "border-white/14 bg-white/[0.04] text-[#FAFAFA]"
+                : "border-[#111113]/14 bg-[#F8F8F7] text-[#111113]"
+            }`}
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* DESKTOP: Full-Width Edge-to-Edge 3-Zone Floating Header */}
+      <nav
+        aria-label="Primary"
+        className="hidden md:flex w-full items-center justify-between gap-4 px-6 lg:px-10 pt-4 pb-3"
+      >
+        {/* Left: Clean Human Name Wordmark */}
+        <a
+          href="#hero"
+          className={`pointer-events-auto group flex items-center gap-3 transition-colors duration-300 ${
+            isDark ? "text-[#FAFAFA]" : "text-[#111113]"
+          }`}
+        >
+          <span
+            className={`flex h-9 w-9 items-center justify-center rounded-lg border font-display text-sm font-bold tracking-wider transition-colors duration-300 ${
+              isDark
+                ? "border-white/20 bg-[#141416]/85 text-[#FAFAFA] group-hover:border-white/50"
+                : "border-[#111113]/15 bg-white/90 text-[#111113] group-hover:border-[#111113]"
+            }`}
+          >
+            {PROFILE.monogram}
+          </span>
+          <div className="leading-none">
+            <span className="block font-display text-base font-bold uppercase tracking-[0.05em]">
+              {PROFILE.brand}
+            </span>
+            <span
+              className={`mt-0.5 block font-mono text-[9px] uppercase tracking-[0.16em] transition-colors duration-300 ${
+                isDark ? "text-[#A1A1AA]" : "text-[#71717A]"
+              }`}
+            >
+              {PROFILE.subtitle}
+            </span>
+          </div>
+        </a>
+
+        {/* Center: Floating Surface-Adaptive Frosted Glass Pill */}
+        <ul
+          className={`pointer-events-auto flex items-center gap-1 rounded-full border px-1.5 py-1.5 backdrop-blur-xl transition-all duration-300 ${
+            isDark
+              ? "border-white/14 bg-[#141416]/80 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)]"
+              : "border-[#111113]/10 bg-white/85 shadow-[0_10px_30px_-18px_rgba(17,17,19,0.16)]"
+          }`}
+        >
+          {NAV_LINKS.map((link) => {
+            const id = link.href.replace("#", "");
+            const active = activeId === id;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`block rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-all duration-200 ${
+                    active
+                      ? isDark
+                        ? "bg-[#FAFAFA] text-[#0B0B0C] font-semibold"
+                        : "bg-[#111113] text-[#FAFAFA] font-semibold"
+                      : isDark
+                      ? "text-[#D4D4D8] hover:text-white"
+                      : "text-[#52525B] hover:text-[#111113]"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Right: Crisp Adaptive Resume CTA */}
+        <div className="pointer-events-auto flex items-center">
+          <a
+            href={PROFILE.cvPath}
+            download="Janupa-Gunarathna-CV.pdf"
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+              isDark
+                ? "bg-[#FAFAFA] text-[#0B0B0C] hover:bg-[#E4E4E7]"
+                : "bg-[#111113] text-[#FAFAFA] hover:bg-[#27272A]"
+            }`}
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>Download CV</span>
+          </a>
+        </div>
+      </nav>
+
+      {/* Mobile Dropdown Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className={`pointer-events-auto md:hidden mx-4 mt-2 rounded-2xl border p-3.5 backdrop-blur-xl shadow-2xl ${
+              isDark
+                ? "border-white/14 bg-[#101012]/96 text-[#FAFAFA]"
+                : "border-[#E4E4E2] bg-white/98 text-[#111113]"
+            }`}
+          >
+            <ul className="space-y-1">
+              {NAV_LINKS.map((link) => {
+                const id = link.href.replace("#", "");
+                const active = activeId === id;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`block rounded-xl px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
+                        active
+                          ? isDark
+                            ? "bg-[#FAFAFA] text-[#0B0B0C] font-semibold"
+                            : "bg-[#111113] text-[#FAFAFA] font-semibold"
+                          : isDark
+                          ? "text-[#D4D4D8] hover:bg-white/10"
+                          : "text-[#52525B] hover:bg-[#111113]/5"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <a
+              href={PROFILE.cvPath}
+              download="Janupa-Gunarathna-CV.pdf"
+              onClick={() => setMobileOpen(false)}
+              className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] ${
+                isDark
+                  ? "bg-[#FAFAFA] text-[#0B0B0C]"
+                  : "bg-[#111113] text-[#FAFAFA]"
+              }`}
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Download CV (PDF)</span>
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
