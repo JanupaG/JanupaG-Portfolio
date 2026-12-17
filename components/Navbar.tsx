@@ -64,11 +64,11 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-none">
-      {/* Crisp neutral reading progress bar */}
+      {/* Subtle tonal reading progress bar */}
       <motion.div
         style={{ scaleX }}
         className={`h-[2px] w-full origin-left transition-colors duration-300 ${
-          isDark ? "bg-[#FAFAFA]" : "bg-[#111113]"
+          isDark ? "bg-[#E7E5E4]" : "bg-[#1C1917]"
         }`}
       />
 
@@ -77,16 +77,16 @@ export default function Navbar() {
         <div
           className={`pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 backdrop-blur-xl transition-all duration-300 ${
             isDark
-              ? "border-white/15 bg-[#111113]/85 text-[#FAFAFA] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.85)]"
-              : "border-[#111113]/10 bg-white/90 text-[#111113] shadow-[0_12px_30px_-18px_rgba(17,17,19,0.18)]"
+              ? "border-white/12 bg-[#1A1A1D]/88 text-[#F5F4F2] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.75)]"
+              : "border-[#E5E2DC] bg-white/90 text-[#1C1917] shadow-[0_12px_30px_-18px_rgba(28,25,23,0.14)]"
           }`}
         >
           <a href="#hero" className="flex items-center gap-2.5 min-w-0">
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-display text-xs font-bold tracking-wider ${
                 isDark
-                  ? "border-white/20 bg-[#1B1B1E] text-[#FAFAFA]"
-                  : "border-[#111113]/15 bg-[#F8F8F7] text-[#111113]"
+                  ? "border-white/15 bg-[#242428] text-[#F5F4F2]"
+                  : "border-[#E5E2DC] bg-[#ECEAE5] text-[#1C1917]"
               }`}
             >
               {PROFILE.monogram}
@@ -135,8 +135,8 @@ export default function Navbar() {
           <span
             className={`flex h-9 w-9 items-center justify-center rounded-lg border font-display text-sm font-bold tracking-wider transition-colors duration-300 ${
               isDark
-                ? "border-white/20 bg-[#141416]/85 text-[#FAFAFA] group-hover:border-white/50"
-                : "border-[#111113]/15 bg-white/90 text-[#111113] group-hover:border-[#111113]"
+                ? "border-white/15 bg-[#1F1F23]/90 text-[#F5F4F2] group-hover:border-white/40"
+                : "border-[#DFDCD5] bg-[#ECEAE5] text-[#1C1917] group-hover:border-[#1C1917]"
             }`}
           >
             {PROFILE.monogram}
@@ -159,8 +159,8 @@ export default function Navbar() {
         <ul
           className={`pointer-events-auto flex items-center gap-1 rounded-full border px-1.5 py-1.5 backdrop-blur-xl transition-all duration-300 ${
             isDark
-              ? "border-white/14 bg-[#141416]/80 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)]"
-              : "border-[#111113]/10 bg-white/85 shadow-[0_10px_30px_-18px_rgba(17,17,19,0.16)]"
+              ? "border-white/12 bg-[#1B1B1F]/85 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.75)]"
+              : "border-[#E5E2DC] bg-white/88 shadow-[0_10px_30px_-18px_rgba(28,25,23,0.14)]"
           }`}
         >
           {NAV_LINKS.map((link) => {
@@ -173,11 +173,11 @@ export default function Navbar() {
                   className={`block rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-all duration-200 ${
                     active
                       ? isDark
-                        ? "bg-[#FAFAFA] text-[#0B0B0C] font-semibold"
-                        : "bg-[#111113] text-[#FAFAFA] font-semibold"
+                        ? "bg-[#F5F4F2] text-[#141416] font-semibold"
+                        : "bg-[#1C1917] text-[#FAFAF9] font-semibold"
                       : isDark
-                      ? "text-[#D4D4D8] hover:text-white"
-                      : "text-[#52525B] hover:text-[#111113]"
+                      ? "text-[#D6D3D1] hover:text-white"
+                      : "text-[#57534E] hover:text-[#1C1917]"
                   }`}
                 >
                   {link.label}
@@ -187,15 +187,15 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right: Crisp Adaptive Resume CTA */}
+        {/* Right: Sleek Adaptive Charcoal / Pearl Resume CTA */}
         <div className="pointer-events-auto flex items-center">
           <a
             href={PROFILE.cvPath}
             download="Janupa-Gunarathna-CV.pdf"
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
               isDark
-                ? "bg-[#FAFAFA] text-[#0B0B0C] hover:bg-[#E4E4E7]"
-                : "bg-[#111113] text-[#FAFAFA] hover:bg-[#27272A]"
+                ? "bg-[#F5F4F2] text-[#141416] hover:bg-white"
+                : "bg-[#1C1917] text-[#FAFAF9] hover:bg-[#292524]"
             }`}
           >
             <Download className="h-3.5 w-3.5" />
@@ -214,8 +214,8 @@ export default function Navbar() {
             transition={{ duration: 0.18 }}
             className={`pointer-events-auto md:hidden mx-4 mt-2 rounded-2xl border p-3.5 backdrop-blur-xl shadow-2xl ${
               isDark
-                ? "border-white/14 bg-[#101012]/96 text-[#FAFAFA]"
-                : "border-[#E4E4E2] bg-white/98 text-[#111113]"
+                ? "border-white/12 bg-[#1A1A1D]/96 text-[#F5F4F2]"
+                : "border-[#E5E2DC] bg-white/98 text-[#1C1917]"
             }`}
           >
             <ul className="space-y-1">
@@ -230,11 +230,11 @@ export default function Navbar() {
                       className={`block rounded-xl px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
                         active
                           ? isDark
-                            ? "bg-[#FAFAFA] text-[#0B0B0C] font-semibold"
-                            : "bg-[#111113] text-[#FAFAFA] font-semibold"
+                            ? "bg-[#F5F4F2] text-[#141416] font-semibold"
+                            : "bg-[#1C1917] text-[#FAFAF9] font-semibold"
                           : isDark
-                          ? "text-[#D4D4D8] hover:bg-white/10"
-                          : "text-[#52525B] hover:bg-[#111113]/5"
+                          ? "text-[#D6D3D1] hover:bg-white/10"
+                          : "text-[#57534E] hover:bg-[#ECEAE5] hover:text-[#1C1917]"
                       }`}
                     >
                       {link.label}
@@ -249,8 +249,8 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] ${
                 isDark
-                  ? "bg-[#FAFAFA] text-[#0B0B0C]"
-                  : "bg-[#111113] text-[#FAFAFA]"
+                  ? "bg-[#F5F4F2] text-[#141416]"
+                  : "bg-[#1C1917] text-[#FAFAF9]"
               }`}
             >
               <Download className="h-3.5 w-3.5" />

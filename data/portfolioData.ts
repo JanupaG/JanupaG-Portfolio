@@ -57,7 +57,7 @@ export const PROFILE = {
   githubUsername: "JanupaG",
   linkedin: "https://www.linkedin.com/in/janupa-gunarathna",
   cvPath: "/Janupa-Gunarathna-CV.pdf",
-  photoPath: "/profile.jpg",
+  photoPath: "/janupa-hero.jpg",
   internshipStatus: "Open to AI / ML & Software Internships",
 };
 

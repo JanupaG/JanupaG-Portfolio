@@ -39,9 +39,14 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
     <section
       id="hero"
       data-theme="light"
-      className="relative w-full min-h-[100svh] bg-[#F8F8F7] text-[#111113] editorial-grid-light flex flex-col justify-between overflow-hidden"
+      className="relative w-full min-h-[100svh] bg-[#F5F4F2] text-[#1C1917] editorial-grid-light flex flex-col justify-between overflow-hidden"
     >
-      {/* Subtle architectural paper grain */}
+      {/* Soft architectural studio daylight warmth (calm stone & mist — zero loud color) */}
+      <div
+        className="pointer-events-none absolute inset-0 editorial-glow-light"
+        aria-hidden="true"
+      />
+      {/* Tactile fine cotton-paper grain */}
       <div className="pointer-events-none absolute inset-0 paper-grain" aria-hidden="true" />
 
       <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-10 sm:pb-6">
@@ -50,14 +55,14 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E2] pb-5 sm:pb-4"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DC] pb-5 sm:pb-4"
         >
-          <div className="inline-flex items-center gap-2.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#3F3F46]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" />
+          <div className="inline-flex items-center gap-2.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#44403C]">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#15803D]" />
             <span>{PROFILE.internshipStatus}</span>
           </div>
 
-          <div className="hidden sm:block font-mono text-[11px] uppercase tracking-[0.16em] text-[#71717A]">
+          <div className="hidden sm:block font-mono text-[11px] uppercase tracking-[0.16em] text-[#78716C]">
             SLIIT · Year 2, Semester 2
           </div>
         </motion.div>
@@ -70,7 +75,7 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#52525B] leading-relaxed mb-3.5 sm:mb-3"
+              className="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#57534E] leading-relaxed mb-3.5 sm:mb-3"
             >
               <span className="sm:hidden">
                 BSc (Hons) IT · Artificial Intelligence · SLIIT
@@ -87,10 +92,10 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               transition={{ duration: 0.55, delay: 0.1 }}
               className="w-full font-display uppercase tracking-[-0.03em] leading-[0.88] text-[clamp(2.55rem,10.5vw,8.4rem)]"
             >
-              <span className="block whitespace-nowrap font-extrabold text-[#0E0E10]">
+              <span className="block whitespace-nowrap font-extrabold text-[#1C1917]">
                 {PROFILE.firstName}
               </span>
-              <span className="block whitespace-nowrap font-medium tracking-[-0.015em] text-[#52525B]">
+              <span className="block whitespace-nowrap font-medium tracking-[-0.015em] text-[#6B6660]">
                 {PROFILE.lastName}
               </span>
             </motion.h1>
@@ -102,16 +107,16 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               transition={{ duration: 0.5, delay: 0.15 }}
               className="lg:hidden mt-8 w-full"
             >
-              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-2xl border border-[#E4E4E2] bg-[#E5E5E5] shadow-[0_20px_45px_-28px_rgba(17,17,19,0.28)]">
+              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-2xl border border-[#DFDCD5] bg-[#E7E5E0] shadow-[0_22px_45px_-28px_rgba(28,25,23,0.28)]">
                 <Image
                   src={PROFILE.photoPath}
                   alt={PROFILE.fullName}
                   fill
                   preload
                   sizes="94vw"
-                  className="object-cover object-[50%_40%] scale-[1.03]"
+                  className="object-cover object-[50%_22%]"
                 />
-                <div className="absolute top-3.5 left-3.5 rounded-full border border-white/25 bg-[#0B0B0C]/65 backdrop-blur-md px-3.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#FAFAFA]">
+                <div className="absolute top-3.5 left-3.5 rounded-full border border-white/25 bg-[#141416]/70 backdrop-blur-md px-3.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#F5F4F2]">
                   {PROFILE.location}
                 </div>
               </div>
@@ -122,19 +127,19 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.65, delay: 0.2 }}
-              className="hidden lg:block mt-6 h-px w-full origin-left bg-[#D4D4D8]"
+              className="hidden lg:block mt-6 h-px w-full origin-left bg-gradient-to-r from-[#1C1917]/40 via-[#D6D3CD] to-transparent"
             />
 
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22 }}
-              className="mt-8 sm:mt-5 max-w-2xl text-[15px] sm:text-lg leading-[1.75] sm:leading-[1.65] text-[#3F3F46]"
+              className="mt-8 sm:mt-5 max-w-2xl text-[15px] sm:text-lg leading-[1.75] sm:leading-[1.65] text-[#44403C]"
             >
               {PROFILE.bio}
             </motion.p>
 
-            {/* Tactile Crisp Monochrome CTA Cluster */}
+            {/* Sleek Charcoal & Warm Stone CTA Cluster */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -143,17 +148,17 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
             >
               <a
                 href="#projects"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl sm:rounded-lg bg-[#111113] px-6 py-4 sm:py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FAFAFA] hover:bg-[#27272A] transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl sm:rounded-lg bg-[#1C1917] px-6 py-4 sm:py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FAFAF9] shadow-[0_14px_30px_-14px_rgba(28,25,23,0.45)] hover:bg-[#292524] transition-colors"
               >
                 <span>Explore Projects</span>
-                <ArrowDownRight className="h-4 w-4 text-[#A1A1AA]" />
+                <ArrowDownRight className="h-4 w-4 text-[#A8A29E]" />
               </a>
 
               <div className="grid grid-cols-2 sm:flex items-center gap-3">
                 <button
                   type="button"
                   onClick={onOpenKnnDemo}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-lg border border-[#111113] bg-white px-4 sm:px-6 py-4 sm:py-3.5 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#111113] hover:bg-[#111113] hover:text-[#FAFAFA] transition-colors cursor-pointer"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-lg border border-[#1C1917]/25 bg-white/95 px-4 sm:px-6 py-4 sm:py-3.5 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#1C1917] hover:border-[#1C1917] hover:bg-[#ECEAE5] transition-colors cursor-pointer"
                 >
                   <Play className="h-3.5 w-3.5 fill-current shrink-0" />
                   <span>Live Sentiment Demo</span>
@@ -162,7 +167,7 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
                 <a
                   href={PROFILE.cvPath}
                   download="Janupa-Gunarathna-CV.pdf"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-lg border border-[#D4D4D8] bg-white px-4 sm:px-5 py-4 sm:py-3.5 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#3F3F46] hover:border-[#111113] hover:text-[#111113] transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl sm:rounded-lg border border-[#DCD8D0] bg-[#ECEAE5]/60 px-4 sm:px-5 py-4 sm:py-3.5 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#44403C] hover:border-[#1C1917] hover:bg-white hover:text-[#1C1917] transition-colors"
                 >
                   <Download className="h-3.5 w-3.5 shrink-0" />
                   <span>Resume</span>
@@ -175,36 +180,36 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.36 }}
-              className="mt-10 sm:mt-9 grid w-full grid-cols-3 gap-3 sm:gap-4 border-t border-[#E4E4E2] pt-6 sm:pt-5"
+              className="mt-10 sm:mt-9 grid w-full grid-cols-3 gap-3 sm:gap-4 border-t border-[#E5E2DC] pt-6 sm:pt-5"
             >
               <div>
-                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#71717A]">
+                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#78716C]">
                   Portfolio
                 </span>
-                <span className="mt-1 block font-display text-sm sm:text-xl lg:text-2xl font-bold uppercase leading-tight text-[#111113]">
+                <span className="mt-1 block font-display text-sm sm:text-xl lg:text-2xl font-bold uppercase leading-tight text-[#1C1917]">
                   {projectCountLabel}
                 </span>
               </div>
-              <div className="border-l border-[#E4E4E2] pl-3 sm:pl-4">
-                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#71717A]">
+              <div className="border-l border-[#E5E2DC] pl-3 sm:pl-4">
+                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#78716C]">
                   Core Stack
                 </span>
-                <span className="mt-1 block font-display text-sm sm:text-xl lg:text-2xl font-bold uppercase leading-tight text-[#111113]">
+                <span className="mt-1 block font-display text-sm sm:text-xl lg:text-2xl font-bold uppercase leading-tight text-[#1C1917]">
                   Python · Java · SQL
                 </span>
               </div>
-              <div className="border-l border-[#E4E4E2] pl-3 sm:pl-4">
-                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#71717A]">
+              <div className="border-l border-[#E5E2DC] pl-3 sm:pl-4">
+                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#78716C]">
                   Interactive
                 </span>
-                <span className="mt-1 block font-display text-sm sm:text-xl lg:text-2xl font-bold uppercase leading-tight text-[#3F3F46]">
+                <span className="mt-1 block font-display text-sm sm:text-xl lg:text-2xl font-bold uppercase leading-tight text-[#57534E]">
                   Live ML + CLI
                 </span>
               </div>
             </motion.div>
           </div>
 
-          {/* RIGHT 5 COLUMNS (DESKTOP ONLY) — Expansive Portrait + Overlapping Obsidian Inset */}
+          {/* RIGHT 5 COLUMNS (DESKTOP ONLY) — Expansive Portrait + Overlapping Velvet Charcoal Inset */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -213,17 +218,17 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
           >
             <div className="relative w-full max-w-[520px] pb-10 pr-4">
               {/* Main Tall Portrait Frame */}
-              <div className="relative aspect-[4/4.85] w-full overflow-hidden rounded-2xl border border-[#E4E4E2] bg-[#E5E5E5] shadow-[0_28px_60px_-36px_rgba(17,17,19,0.34)]">
+              <div className="relative aspect-[4/4.85] w-full overflow-hidden rounded-2xl border border-[#DFDCD5] bg-[#E7E5E0] shadow-[0_28px_60px_-34px_rgba(28,25,23,0.34)]">
                 <Image
                   src={PROFILE.photoPath}
                   alt={PROFILE.fullName}
                   fill
                   preload
                   sizes="520px"
-                  className="object-cover object-[50%_42%] scale-[1.03]"
+                  className="object-cover object-center"
                 />
 
-                <div className="absolute top-4 left-4 rounded-full border border-white/25 bg-[#0B0B0C]/65 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FAFAFA]">
+                <div className="absolute top-4 left-4 rounded-full border border-white/25 bg-[#141416]/68 backdrop-blur-md px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F5F4F2]">
                   SLIIT · {PROFILE.location}
                 </div>
               </div>
@@ -232,20 +237,20 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               <div
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
-                className="absolute bottom-0 right-0 w-[280px] rounded-xl border-[5px] border-[#F8F8F7] bg-[#0B0B0C] p-4 text-left text-[#FAFAFA] shadow-[0_20px_40px_-20px_rgba(17,17,19,0.55)] hover:bg-[#141416] transition-colors"
+                className="absolute bottom-0 right-0 w-[280px] rounded-xl border-[5px] border-[#F5F4F2] bg-[#161618] p-4 text-left text-[#F5F4F2] shadow-[0_20px_40px_-18px_rgba(20,20,22,0.52)] hover:bg-[#1E1E21] transition-colors"
               >
                 <a
                   href={`#project-${currentProject.id}`}
                   className="group block overflow-hidden"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#A8A29E]">
                       {isInProgress && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
                       )}
                       <span>{isInProgress ? "Currently Building" : "Latest Project"}</span>
                     </span>
-                    <ArrowDownRight className="h-3.5 w-3.5 shrink-0 text-[#FAFAFA] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                    <ArrowDownRight className="h-3.5 w-3.5 shrink-0 text-[#E7E5E4] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                   </div>
 
                   <div className="mt-1.5 min-h-[62px] overflow-hidden">
@@ -257,10 +262,10 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
                         exit={{ opacity: 0, x: -24 }}
                         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <p className="font-display text-lg font-bold uppercase tracking-[0.02em] leading-tight text-white">
+                        <p className="font-display text-lg font-bold uppercase tracking-[0.02em] leading-tight text-[#FAFAF9]">
                           {currentProject.title}
                         </p>
-                        <p className="mt-1 font-mono text-[10px] text-[#A1A1AA] truncate">
+                        <p className="mt-1 font-mono text-[10px] text-[#A8A29E] truncate">
                           {currentProject.tech.slice(0, 3).join(" · ")} →
                         </p>
                       </motion.div>
@@ -283,14 +288,14 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
                             onClick={() => setActiveIdx(idx)}
                             className={`h-1.5 rounded-full transition-all cursor-pointer ${
                               isSelected
-                                ? "w-5 bg-[#FAFAFA]"
-                                : "w-1.5 bg-white/30 hover:bg-white/60"
+                                ? "w-5 bg-[#F5F4F2]"
+                                : "w-1.5 bg-white/25 hover:bg-white/55"
                             }`}
                           />
                         );
                       })}
                     </div>
-                    <span className="font-mono text-[9px] tracking-[0.14em] text-[#71717A]">
+                    <span className="font-mono text-[9px] tracking-[0.14em] text-[#78716C]">
                       {String(safeIndex + 1).padStart(2, "0")} /{" "}
                       {String(activeProjects.length).padStart(2, "0")}
                     </span>
@@ -306,21 +311,21 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.42 }}
-          className="mt-4 sm:mt-0 flex flex-wrap items-end justify-between gap-4 border-t border-[#E4E4E2] pt-5 sm:pt-4"
+          className="mt-4 sm:mt-0 flex flex-wrap items-end justify-between gap-4 border-t border-[#E5E2DC] pt-5 sm:pt-4"
         >
           <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em]">
-            <span className="block text-[#71717A]">Based In</span>
-            <span className="mt-0.5 block font-semibold text-[#111113]">
+            <span className="block text-[#78716C]">Based In</span>
+            <span className="mt-0.5 block font-semibold text-[#1C1917]">
               {PROFILE.location}
             </span>
           </div>
 
           <a
             href="#about"
-            className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#71717A] hover:text-[#111113] transition-colors"
+            className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#78716C] hover:text-[#1C1917] transition-colors"
           >
             <span>Scroll to Explore</span>
-            <span className="h-px w-8 bg-[#111113]" />
+            <span className="h-px w-8 bg-[#1C1917]/60" />
           </a>
 
           <div className="flex items-center gap-3.5 sm:gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
@@ -328,17 +333,17 @@ export default function HeroSection({ onOpenKnnDemo }: HeroSectionProps) {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#52525B] hover:text-[#111113] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#57534E] hover:text-[#1C1917] transition-colors"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
               <span>GitHub</span>
             </a>
-            <span className="text-[#D4D4D8]">/</span>
+            <span className="text-[#D6D3CD]">/</span>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#52525B] hover:text-[#111113] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#57534E] hover:text-[#1C1917] transition-colors"
             >
               <LinkedInIcon className="h-3.5 w-3.5" />
               <span>LinkedIn</span>
