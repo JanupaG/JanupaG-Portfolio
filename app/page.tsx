@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutTerminalSection from "@/components/AboutTerminalSection";
+import SkillsSection from "@/components/SkillsSection";
 
 export default function Home() {
   const handleDemoPlaceholder = () => {
@@ -16,6 +17,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection onOpenKnnDemo={handleDemoPlaceholder} />
         <AboutTerminalSection />
+        <SkillsSection />
       </main>
     </div>
   );
